@@ -1,0 +1,19 @@
+HELP CONNECTION - ARCHIVOS INDEPENDIENTES
+
+Cada archivo PHP contiene su propio bloque de conexión PDO, sesión, validación,
+API, HTML, CSS y JavaScript. No utiliza include, require, app.php ni plantillas
+compartidas. Las solicitudes AJAX de cada página se envían a la misma página
+mediante ?api=accion.
+
+Archivos: landing.php, index.php, inicio.php, chat.php, mapa.php, personas.php,
+guia.php, avisos.php y logo.png.
+
+Instalación:
+1. Copia todos los archivos en la misma carpeta dentro de htdocs.
+2. Conserva/importa tu base de datos red_vecinal.
+3. Revisa DB_HOST, DB_NAME, DB_USER y DB_PASS al inicio de cada PHP.
+4. Abre landing.php.
+
+Los bloques de conexión y API están duplicados intencionalmente para que cada
+página sea autónoma. No se ejecuta ninguna modificación de base de datos al
+descargar este paquete.
