@@ -1,0 +1,6 @@
+/* Guía */
+.numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.numeros a{display:block;text-decoration:none;background:var(--azul-suave);border:1px solid var(--azul-borde);border-radius:14px;padding:10px 12px;color:var(--texto);font-size:.85rem;font-weight:700}
+.numeros strong{display:block;font-size:1.45rem;color:var(--enlace)}
+.guia{background:var(--panel2);border:1px solid var(--borde);border-radius:14px}
+.guia ul{padding:0 16px 12px 34px;color:var(--suave)}

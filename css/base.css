@@ -1,0 +1,47 @@
+/* Paleta única: blanco, morado y azul (y sus tonos) */
+:root{
+  --blanco:#ffffff;
+  --morado:#5b2bd1; --morado-osc:#2e1a78; --morado-suave:#f1ecff; --morado-borde:#d5c8fb;
+  --azul:#1d55d6; --azul-osc:#0f2f86; --azul-suave:#eaf1ff; --azul-borde:#c3d6fb;
+  --fondo:#f6f7ff; --panel:#ffffff; --panel2:#f6f7ff; --borde:#dadffa;
+  --texto:#16164a; --suave:#4a4f8c; --acento:#5b2bd1; --enlace:#1d55d6;
+  --grad:linear-gradient(135deg,#5b2bd1,#1d55d6);
+  --sombra:0 10px 30px rgba(46,26,120,.10);
+}
+/* Modo ahorro de batería: mismos colores, fondo azul noche */
+:root.noche{
+  --morado-suave:#241c5e; --morado-borde:#4a3a9e; --azul-suave:#132a63; --azul-borde:#2c4c9c;
+  --fondo:#0a0b26; --panel:#11133a; --panel2:#181b4b; --borde:#2d3272;
+  --texto:#ffffff; --suave:#bcc4f5; --acento:#b9a6ff; --enlace:#9dbbff; --sombra:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--fondo);color:var(--texto);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--enlace)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:11px 13px}
+input::placeholder,textarea::placeholder{color:var(--suave);opacity:.75}
+:focus-visible{outline:3px solid var(--enlace);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--borde);background:var(--panel);border-radius:12px;padding:9px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{border-color:var(--acento)}
+button:disabled{opacity:.55;cursor:default}
+.btn-primario{background:var(--grad);border-color:transparent;color:#fff;font-weight:800}
+label{display:block;font-size:.85rem;font-weight:700;color:var(--suave);margin-bottom:4px}
+.ico{width:1.15em;height:1.15em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--borde);flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;line-height:1.1}
+.marca .logo{background:var(--grad);color:#fff;border-radius:11px;padding:7px;display:flex}
+.marca b{color:var(--acento)}
+.marca small{display:block;font-size:.68rem;font-weight:700;color:var(--suave);letter-spacing:.12em;text-transform:uppercase}
+.estado{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--azul-borde);background:var(--azul-suave);color:var(--enlace);border-radius:99px;padding:5px 12px;font-size:.8rem;font-weight:800}
+.estado i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.estado.lento{border-style:dashed}
+.estado.caido{background:var(--morado-osc);border-color:var(--morado-osc);color:#fff}
+.derecha{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--suave);flex-wrap:wrap}
+.derecha button{padding:5px 10px;font-size:.82rem}
+.demo{background:var(--morado-suave);color:var(--acento);text-align:center;font-size:.8rem;font-weight:700;padding:4px 12px}
+
+/* Logo de la esquina */
+.marca .logo-img{width:48px;height:48px;flex-shrink:0}
+.noche .marca .logo-img{filter:brightness(0) invert(1)}

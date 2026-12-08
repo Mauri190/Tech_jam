@@ -1,0 +1,6 @@
+/* Diálogos y avisos emergentes */
+dialog{margin:auto;max-height:94vh;overflow-y:auto;width:min(440px,92vw);border:1px solid var(--borde);border-top:6px solid var(--morado);border-radius:18px;padding:20px;background:var(--panel);color:var(--texto)}
+#avisoChatMensajes{max-height:42vh;min-height:120px}
+dialog::backdrop{background:rgba(15,16,60,.72)}
+dialog form{display:grid;gap:11px;margin-top:12px}
+.aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--morado-osc);color:#fff;border:1px solid #fff;padding:10px 16px;border-radius:12px;font-weight:700;width:max-content;max-width:92vw;z-index:9}

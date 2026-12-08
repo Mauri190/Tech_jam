@@ -1,0 +1,22 @@
+HELP CONNECTION - estructura del proyecto
+
+Instalación (XAMPP o Laragon): copia TODA la carpeta dentro de htdocs / www,
+usa la misma base de datos red_vecinal y abre http://localhost/help-connection/
+
+index.php              Punto de entrada
+includes/              Configuración (config.php), sesión, base de datos y funciones
+api/                   PHP del servidor, un archivo por sección
+vistas/                HTML de cada sección
+css/  js/  img/        Estilos, JavaScript e imágenes
+
+SECCIÓN    HTML                  JAVASCRIPT          CSS                 PHP (API)
+Landing    vistas/landing.php    js/landing.js       css/landing.css     api/landing.php
+Chat       vistas/chat.php       js/chat.js          css/chat.css        api/chat.php
+Mapa       vistas/mapa.php       js/mapa.js          css/mapa.css        api/mapa.php
+Personas   vistas/personas.php   js/personas.js      css/tarjetas.css    api/personas.php
+Guía       vistas/guia.php       (no usa)            css/guia.css        (no usa)
+Avisos     vistas/avisos.php     js/avisos.js        css/tarjetas.css    api/avisos.php
+
+Compartido: js/comun.js (utilidades y fotos), js/cola.js (envíos pendientes y SOS),
+js/app.js y api/sync.php (sincronización).
+El mapa y los números de emergencia se usan en dos lugares: vistas/partes/.

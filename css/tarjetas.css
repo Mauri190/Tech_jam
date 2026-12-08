@@ -1,0 +1,11 @@
+/* Avisos del tablón y tarjetas de personas */
+details{border-bottom:1px solid var(--borde);flex-shrink:0}
+summary{cursor:pointer;padding:11px 14px;color:var(--acento);font-weight:800}
+details form{display:grid;gap:8px;padding:0 14px 14px;max-height:42vh;overflow-y:auto}
+.tarjetita{background:var(--panel2);border:1px solid var(--borde);border-left:5px solid var(--azul);border-radius:14px;padding:10px 12px;overflow-wrap:anywhere}
+.tarjetita p{font-size:.9rem;color:var(--suave)}
+.tarjetita.alerta,.tarjetita.necesidad,.tarjetita.necesita_ayuda{border-left-color:var(--morado)}
+.tarjetita.alerta,.tarjetita.necesita_ayuda{background:var(--morado-suave)}
+.tarjetita.resuelto{opacity:.55}
+.tarjetita.resuelto h3{text-decoration:line-through}
+.tarjetita button{margin-top:7px;padding:4px 11px;font-size:.8rem;color:var(--enlace)}
