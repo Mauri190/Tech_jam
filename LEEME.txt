@@ -1,0 +1,23 @@
+HELP CONNECTION — VERSION CON PÁGINAS PHP INDEPENDIENTES
+
+Archivos:
+- index.php / landing.php: portada de entrada.
+- chat.php: chat comunitario.
+- mapa.php: mapa de apoyo.
+- personas.php: búsqueda y estado de personas.
+- guia.php: guía de actuación y números de emergencia.
+- logo.png: logotipo original.
+
+INSTALACIÓN
+1. Copia la carpeta completa dentro de htdocs, por ejemplo:
+   C:\xampp\htdocs\help_connection\
+2. Importa la base de datos red_vecinal en phpMyAdmin.
+3. Revisa DB_HOST, DB_NAME, DB_USER y DB_PASS al inicio de cada PHP si tu MySQL usa otros datos.
+4. Abre http://localhost/help_connection/ o /index.php.
+5. Al conectarte, la plataforma te envía a chat.php.
+
+Cada página contiene su propio PHP, HTML, CSS, JavaScript y API; no usa include ni require.
+Las páginas comparten la sesión PHP y la misma base de datos. La navegación usa enlaces reales a cada archivo.
+El panel lateral de alertas se mantiene en las páginas de la plataforma, igual que en el diseño original.
+
+NOTA: Se conservó el backend y el código de funciones del archivo original. La conexión a MySQL, los permisos del servidor y el funcionamiento real deben probarse en tu instalación local.
