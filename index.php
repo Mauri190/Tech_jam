@@ -526,19 +526,6 @@ if ($usuario && !isset($usuario['departamento'])) {        // sesión de la vers
     unset($_SESSION['usuario']);
     $usuario = null;
 }
-$archivoActual = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
-$paginaActual = match ($archivoActual) {
-    'chat.php' => 'chat', 'mapa.php' => 'mapa', 'personas.php' => 'personas',
-    'guia.php' => 'guia', 'landing.php' => 'landing', default => 'landing'
-};
-if ($usuario && $paginaActual === 'landing') {
-    header('Location: chat.php', true, 302);
-    exit;
-}
-if (!$usuario && in_array($paginaActual, ['chat','mapa','personas','guia'], true)) {
-    header('Location: landing.php', true, 302);
-    exit;
-}
 $nonce = base64_encode(random_bytes(16));
 $origenCalles = URL_CALLES === '' ? '' : ' https://' . parse_url(URL_CALLES, PHP_URL_HOST);
 header("Content-Security-Policy: default-src 'self'; script-src 'nonce-$nonce'; style-src 'nonce-$nonce'; img-src 'self' data: blob:$origenCalles; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
@@ -1232,10 +1219,8 @@ body.en-app{height:100vh;height:100dvh;display:flex;flex-direction:column;overfl
 .btn-salvo{background:var(--azul);border-color:var(--azul);color:#fff}
 .btn-sos{background:var(--morado-osc);border-color:var(--morado-osc);color:#fff;box-shadow:0 0 0 3px var(--morado-borde)}
 .tabs{display:flex;gap:6px;padding:10px 14px 0;max-width:1300px;width:100%;margin:0 auto;overflow-x:auto;flex-shrink:0}
-.tabs button,.tabs a{flex:1;white-space:nowrap}
-.tabs a{cursor:pointer;border:1px solid var(--borde);background:var(--panel);border-radius:12px;padding:9px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--texto);text-decoration:none}
-.tabs a:hover{border-color:var(--acento)}
-.tabs a.nav-activa{background:var(--grad);border-color:transparent;color:#fff}
+.tabs button{flex:1;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
 .tabs .solo-movil{display:none}
 .app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(0,1fr);gap:14px;padding:10px 14px 14px;max-width:1300px;width:100%;margin:0 auto}
 .panel{background:var(--panel);border:1px solid var(--borde);border-radius:18px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:var(--sombra)}
@@ -1353,7 +1338,7 @@ dialog form{display:grid;gap:11px;margin-top:12px}
   .seguridad button{flex:1;padding:8px 6px;font-size:.88rem}
   .tabs{padding:8px 8px 0}
   .tabs{gap:4px}
-  .tabs button,.tabs a{padding:7px 4px;font-size:.78rem}
+  .tabs button{padding:7px 4px;font-size:.78rem}
   .app .panel-titulo{padding:7px 10px}
   .app .panel-titulo h2{font-size:.92rem}
   #vChat .panel-titulo h2{display:none}
@@ -1386,7 +1371,7 @@ dialog form{display:grid;gap:11px;margin-top:12px}
 </svg>
 
 <header>
-  <div class="marca"><img class="logo-img" src="logo.png" alt="Help Connection · El Salvador" onerror="this.style.display='none'"><span>Help<b> Connection</b><small>El Salvador</small></span></div>
+  <div class="marca"><img class="logo-img" src="logo.png" alt="Help Connection"><span>Help<b> Connection</b><small>El Salvador</small></span></div>
   <div class="estado lento" id="estado" role="status"><i></i><span id="estadoTexto">Conectando con Help Connection…</span></div>
   <div class="derecha">
     <button type="button" id="noche" aria-pressed="false"><?= icono('bateria') ?> Ahorro</button>
@@ -1492,14 +1477,15 @@ ob_start();
   <button type="button" class="btn-sos" id="btnSos"><?= icono('alerta') ?> Necesito ayuda</button>
 </div>
 <nav class="tabs" aria-label="Páginas de Help Connection">
-  <a href="chat.php" class="<?= $paginaActual === 'chat' ? 'nav-activa' : '' ?>" <?= $paginaActual === 'chat' ? 'aria-current="page"' : '' ?>><?= icono('chat') ?> Chat</a>
-  <a href="mapa.php" class="<?= $paginaActual === 'mapa' ? 'nav-activa' : '' ?>" <?= $paginaActual === 'mapa' ? 'aria-current="page"' : '' ?>><?= icono('mapa') ?> Mapa</a>
-  <a href="personas.php" class="<?= $paginaActual === 'personas' ? 'nav-activa' : '' ?>" <?= $paginaActual === 'personas' ? 'aria-current="page"' : '' ?>><?= icono('personas') ?> Personas</a>
-  <a href="guia.php" class="<?= $paginaActual === 'guia' ? 'nav-activa' : '' ?>" <?= $paginaActual === 'guia' ? 'aria-current="page"' : '' ?>><?= icono('guia') ?> Guía</a>
+  <button type="button" data-vista="vChat" aria-pressed="true"><?= icono('chat') ?> Chat</button>
+  <button type="button" data-vista="vMapa" aria-pressed="false"><?= icono('mapa') ?> Mapa</button>
+  <button type="button" data-vista="vPersonas" aria-pressed="false"><?= icono('personas') ?> Personas</button>
+  <button type="button" data-vista="vGuia" aria-pressed="false"><?= icono('guia') ?> Guía</button>
+  <button type="button" class="solo-movil" data-vista="tablon" aria-pressed="false"><span>Avisos (<span id="numActivos">0</span>)</span></button>
 </nav>
 <main class="app" id="app">
   <div class="panel">
-    <section class="vista <?= $paginaActual === 'chat' ? 'activo' : '' ?>" id="vChat" aria-label="Página de chat">
+    <section class="vista activo" id="vChat" aria-label="Página de chat">
       <div class="panel-titulo">
         <h2>Chat comunitario</h2>
         <label class="selector-canal" for="canalChat">Canal
@@ -1533,16 +1519,16 @@ ob_start();
         <p class="nota">Puedes mencionar a una persona escribiendo @ seguido de su alias.</p>
       </form>
     </section>
-    <section class="vista <?= $paginaActual === 'mapa' ? 'activo' : '' ?>" id="vMapa" aria-label="Página de mapa">
+    <section class="vista" id="vMapa" aria-label="Página de mapa">
       <div class="panel-titulo"><h2>Mapa de apoyo · El Salvador</h2></div>
       <div class="lista"><?= $bloqueMapa ?></div>
     </section>
-    <section class="vista <?= $paginaActual === 'personas' ? 'activo' : '' ?>" id="vPersonas" aria-label="Página de usuarios">
+    <section class="vista" id="vPersonas" aria-label="Página de usuarios">
       <div class="panel-titulo"><h2>¿Quién está a salvo?</h2></div>
       <div class="redactor"><input id="buscar" maxlength="40" placeholder="Buscar por nombre, comunidad o departamento" aria-label="Buscar persona"></div>
       <div class="lista" id="personas"></div>
     </section>
-    <section class="vista <?= $paginaActual === 'guia' ? 'activo' : '' ?>" id="vGuia" aria-label="Página de guía y emergencias">
+    <section class="vista" id="vGuia" aria-label="Página de guía y emergencias">
       <div class="panel-titulo"><h2>Guía de actuación</h2></div>
       <div class="lista">
         <?= $bloqueNumeros ?>
@@ -2071,7 +2057,7 @@ function iniciarLanding() {
     $('errorEntrar').textContent = '';
     try {
       await api('entrar', new FormData(ev.target));
-      location.href = 'chat.php';
+      location.reload();
     } catch (err) {
       $('errorEntrar').textContent = err.status ? err.message : 'No hay conexión con Help Connection.';
       boton.disabled = false;
@@ -2405,7 +2391,16 @@ function iniciarApp() {
     chat.scrollTop = 0;
   });
 
-  // La navegación entre secciones se realiza mediante archivos PHP independientes.
+  const pestañas = document.querySelectorAll('.tabs button');
+  pestañas.forEach(b => b.addEventListener('click', () => {
+    const vista = b.dataset.vista;
+    pestañas.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('app').classList.toggle('ver-tablon', vista === 'tablon');
+    if (vista === 'tablon') return;
+    document.querySelectorAll('.vista').forEach(v => v.classList.toggle('activo', v.id === vista));
+    if (vista === 'vChat') bajar();
+    if (vista === 'vPersonas') cargarPersonas();
+  }));
 
   $('salir').addEventListener('click', async () => {
     if (cola.length && !confirm('Tienes envíos pendientes. ¿Salir y perderlos?')) return;
